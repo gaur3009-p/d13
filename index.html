@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dr. Urvi's Skin Clinic – Pune</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700;800&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --teal: #0a7c6c;
+    --teal-light: #12a18e;
+    --teal-pale: #e0f5f2;
+    --coral: #e85d3a;
+    --yellow: #f5c843;
+    --navy: #1a2a4a;
+    --soft-white: #f9fffe;
+    --text: #1e2d3a;
+    --mid: #5a7080;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Nunito', sans-serif; background: var(--soft-white); color: var(--text); overflow-x: hidden; }
+
+  /* NAV */
+  nav {
+    background: var(--navy); color: #fff;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 3rem; height: 65px; position: fixed; top: 0; width: 100%; z-index: 200;
+  }
+  .logo-nav { font-family: 'Libre Baskerville', serif; font-size: 1.1rem; color: #fff; }
+  .logo-nav span { color: var(--yellow); }
+  nav ul { list-style: none; display: flex; gap: 2rem; align-items: center; }
+  nav ul a { text-decoration: none; color: rgba(255,255,255,0.85); font-size: 0.88rem; font-weight: 600; transition: color 0.3s; }
+  nav ul a:hover { color: var(--yellow); }
+  .nav-btn { background: var(--coral); color: #fff !important; padding: 0.5rem 1.3rem; border-radius: 20px; font-weight: 700 !important; transition: background 0.3s !important; }
+  .nav-btn:hover { background: #c44828 !important; }
+
+  /* HERO CAROUSEL */
+  .hero {
+    margin-top: 65px; position: relative; overflow: hidden;
+    background: linear-gradient(135deg, var(--navy) 0%, var(--teal) 100%);
+    min-height: 90vh; display: flex; align-items: center;
+  }
+  .hero-bg-shapes {
+    position: absolute; inset: 0; pointer-events: none;
+  }
+  .shape1 { position: absolute; top: -10%; right: -5%; width: 50vw; height: 50vw; max-width: 600px; max-height: 600px; background: radial-gradient(circle, rgba(18,161,142,0.25) 0%, transparent 65%); border-radius: 50%; }
+  .shape2 { position: absolute; bottom: -15%; left: -8%; width: 40vw; height: 40vw; max-width: 500px; max-height: 500px; background: radial-gradient(circle, rgba(245,200,67,0.1) 0%, transparent 65%); border-radius: 50%; }
+  .hero-inner { position: relative; z-index: 2; max-width: 1200px; margin: 0 auto; padding: 4rem 3rem; display: grid; grid-template-columns: 1fr 420px; gap: 3rem; align-items: center; width: 100%; }
+  .hero-badge { display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.25); color: var(--yellow); font-size: 0.78rem; font-weight: 700; padding: 0.4rem 1rem; border-radius: 20px; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 1.5rem; }
+  .hero h1 { font-family: 'Libre Baskerville', serif; font-size: clamp(2.2rem, 4vw, 3.8rem); color: #fff; line-height: 1.2; margin-bottom: 1.2rem; }
+  .hero h1 .highlight { color: var(--yellow); font-style: italic; }
+  .hero-desc { font-size: 1rem; color: rgba(255,255,255,0.8); line-height: 1.8; margin-bottom: 2rem; font-weight: 400; max-width: 520px; }
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 2.5rem; }
+  .btn-hero-main { background: var(--coral); color: #fff; padding: 0.9rem 2rem; border-radius: 25px; text-decoration: none; font-weight: 700; font-size: 0.95rem; box-shadow: 0 4px 20px rgba(232,93,58,0.4); transition: all 0.3s; }
+  .btn-hero-main:hover { background: #c44828; transform: translateY(-2px); }
+  .btn-hero-outline { background: transparent; color: #fff; border: 2px solid rgba(255,255,255,0.5); padding: 0.9rem 2rem; border-radius: 25px; text-decoration: none; font-weight: 600; font-size: 0.95rem; transition: all 0.3s; }
+  .btn-hero-outline:hover { border-color: #fff; background: rgba(255,255,255,0.1); }
+  .hero-stats { display: flex; gap: 2rem; }
+  .stat { text-align: center; }
+  .stat-num { font-family: 'Libre Baskerville', serif; font-size: 2rem; color: var(--yellow); font-weight: 700; }
+  .stat-label { font-size: 0.78rem; color: rgba(255,255,255,0.6); text-transform: uppercase; letter-spacing: 0.05em; }
+
+  /* SEARCH BOX */
+  .search-card { background: #fff; border-radius: 16px; padding: 2rem; box-shadow: 0 8px 40px rgba(0,0,0,0.25); }
+  .search-card h3 { font-family: 'Libre Baskerville', serif; font-size: 1.2rem; color: var(--navy); margin-bottom: 1.2rem; }
+  .search-box { display: flex; gap: 0; border: 2px solid var(--teal); border-radius: 8px; overflow: hidden; margin-bottom: 1.2rem; }
+  .search-box input { flex: 1; padding: 0.8rem 1rem; border: none; outline: none; font-family: 'Nunito', sans-serif; font-size: 0.9rem; }
+  .search-box button { background: var(--teal); color: #fff; border: none; padding: 0 1.2rem; cursor: pointer; font-size: 1.1rem; transition: background 0.3s; }
+  .search-box button:hover { background: var(--teal-light); }
+  .quick-links h4 { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--mid); margin-bottom: 0.6rem; }
+  .quick-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .quick-tag { background: var(--teal-pale); color: var(--teal); font-size: 0.78rem; font-weight: 700; padding: 0.3rem 0.8rem; border-radius: 12px; cursor: pointer; transition: all 0.2s; text-decoration: none; }
+  .quick-tag:hover { background: var(--teal); color: #fff; }
+
+  /* SERVICES CAROUSEL */
+  .services-section { padding: 5rem 3rem; background: #fff; }
+  .services-inner { max-width: 1200px; margin: 0 auto; }
+  .section-head { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 2.5rem; }
+  .section-label-teal { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.18em; color: var(--teal); font-weight: 700; margin-bottom: 0.5rem; }
+  .section-h2 { font-family: 'Libre Baskerville', serif; font-size: clamp(1.8rem, 2.5vw, 2.5rem); color: var(--navy); }
+  .view-all { color: var(--teal); font-size: 0.88rem; font-weight: 700; text-decoration: none; }
+  .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .srv-card { border-radius: 12px; overflow: hidden; border: 1.5px solid #e0f0ee; transition: all 0.3s; }
+  .srv-card:hover { box-shadow: 0 6px 30px rgba(10,124,108,0.15); transform: translateY(-4px); }
+  .srv-top { background: linear-gradient(135deg, var(--teal) 0%, var(--teal-light) 100%); padding: 2rem; color: #fff; position: relative; overflow: hidden; }
+  .srv-top::after { content: attr(data-icon); position: absolute; bottom: -10px; right: 10px; font-size: 4rem; opacity: 0.2; }
+  .srv-top h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.3rem; }
+  .srv-top p { font-size: 0.82rem; opacity: 0.85; }
+  .srv-bottom { padding: 1.2rem; background: #fff; }
+  .srv-bottom ul { list-style: none; }
+  .srv-bottom ul li { font-size: 0.83rem; color: var(--mid); padding: 0.3rem 0; padding-left: 1.2rem; position: relative; }
+  .srv-bottom ul li::before { content: '→'; position: absolute; left: 0; color: var(--teal); font-size: 0.75rem; }
+
+  /* HOPE BANNER */
+  .hope-banner {
+    background: linear-gradient(135deg, var(--coral) 0%, #c44828 100%);
+    padding: 4rem 3rem; text-align: center; color: #fff; position: relative; overflow: hidden;
+  }
+  .hope-banner::before { content: '✦'; font-size: 15rem; position: absolute; top: -3rem; left: -2rem; opacity: 0.05; }
+  .hope-banner::after { content: '✦'; font-size: 15rem; position: absolute; bottom: -3rem; right: -2rem; opacity: 0.05; }
+  .hope-inner { position: relative; z-index: 1; max-width: 700px; margin: 0 auto; }
+  .hope-banner h2 { font-family: 'Libre Baskerville', serif; font-size: clamp(2rem, 3vw, 3rem); margin-bottom: 1rem; font-style: italic; }
+  .hope-banner p { font-size: 1rem; opacity: 0.9; margin-bottom: 2rem; line-height: 1.7; }
+  .hope-btn { background: #fff; color: var(--coral); padding: 0.9rem 2.5rem; border-radius: 25px; text-decoration: none; font-weight: 800; font-size: 0.95rem; transition: all 0.3s; display: inline-block; }
+  .hope-btn:hover { background: var(--yellow); color: var(--navy); }
+
+  /* NEWS & INFO */
+  .news-section { padding: 5rem 3rem; background: var(--teal-pale); }
+  .news-inner { max-width: 1200px; margin: 0 auto; }
+  .news-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 2rem; margin-top: 2.5rem; }
+  .news-main { display: flex; flex-direction: column; gap: 1.2rem; }
+  .news-card { background: #fff; border-radius: 12px; padding: 1.5rem; display: flex; gap: 1rem; border-left: 4px solid var(--teal); transition: box-shadow 0.3s; }
+  .news-card:hover { box-shadow: 0 4px 20px rgba(10,124,108,0.1); }
+  .news-date { background: var(--teal); color: #fff; border-radius: 8px; padding: 0.4rem 0.8rem; font-size: 0.75rem; font-weight: 700; text-align: center; min-width: 55px; height: fit-content; line-height: 1.4; }
+  .news-content h4 { font-size: 0.95rem; font-weight: 700; color: var(--navy); margin-bottom: 0.3rem; }
+  .news-content p { font-size: 0.82rem; color: var(--mid); line-height: 1.6; }
+  .info-sidebar { display: flex; flex-direction: column; gap: 1.2rem; }
+  .info-box { background: #fff; border-radius: 12px; padding: 1.5rem; }
+  .info-box h4 { font-size: 0.9rem; font-weight: 800; color: var(--navy); margin-bottom: 1rem; border-bottom: 2px solid var(--teal-pale); padding-bottom: 0.5rem; }
+  .info-item { display: flex; justify-content: space-between; font-size: 0.82rem; padding: 0.5rem 0; border-bottom: 1px solid #f0f0f0; color: var(--mid); }
+  .info-item span:last-child { font-weight: 700; color: var(--teal); }
+
+  /* CONTACT */
+  .contact-section { padding: 5rem 3rem; background: var(--navy); color: #fff; }
+  .contact-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+  .contact-left h2 { font-family: 'Libre Baskerville', serif; font-size: 2.2rem; margin-bottom: 1rem; }
+  .contact-left h2 em { font-style: italic; color: var(--yellow); }
+  .contact-left p { color: rgba(255,255,255,0.7); line-height: 1.8; margin-bottom: 2rem; }
+  .contact-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .contact-card { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.15); border-radius: 10px; padding: 1.2rem; }
+  .contact-card .cc-icon { font-size: 1.5rem; margin-bottom: 0.5rem; }
+  .contact-card .cc-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--yellow); margin-bottom: 0.3rem; }
+  .contact-card .cc-val { font-size: 0.88rem; color: #fff; line-height: 1.5; }
+  .contact-form { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12); border-radius: 16px; padding: 2.5rem; }
+  .contact-form h3 { font-family: 'Libre Baskerville', serif; font-size: 1.4rem; margin-bottom: 1.5rem; }
+  .cf-row { margin-bottom: 1rem; }
+  .cf-row label { display: block; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; color: rgba(255,255,255,0.6); margin-bottom: 0.35rem; }
+  .cf-row input, .cf-row select, .cf-row textarea { width: 100%; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: #fff; padding: 0.75rem 1rem; border-radius: 8px; font-family: 'Nunito', sans-serif; font-size: 0.9rem; outline: none; transition: border-color 0.3s; }
+  .cf-row input:focus, .cf-row select:focus, .cf-row textarea:focus { border-color: var(--teal-light); }
+  .cf-row select option { background: var(--navy); }
+  .cf-row textarea { height: 90px; resize: none; }
+  .cf-submit { width: 100%; background: var(--teal); border: none; color: #fff; padding: 1rem; border-radius: 25px; font-family: 'Nunito', sans-serif; font-size: 0.95rem; font-weight: 700; cursor: pointer; transition: background 0.3s; }
+  .cf-submit:hover { background: var(--teal-light); }
+
+  /* CHATBOT */
+  .chatbot-btn {
+    position: fixed; bottom: 2rem; right: 2rem; z-index: 1000;
+    background: var(--teal); color: #fff; border: none; border-radius: 50%; width: 58px; height: 58px;
+    font-size: 1.5rem; cursor: pointer; box-shadow: 0 4px 20px rgba(10,124,108,0.4); transition: all 0.3s;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .chatbot-btn:hover { background: var(--teal-light); transform: scale(1.1); }
+  .chatbot-popup {
+    position: fixed; bottom: 5.5rem; right: 2rem; z-index: 999;
+    background: #fff; border-radius: 16px; box-shadow: 0 8px 40px rgba(0,0,0,0.2);
+    width: 300px; overflow: hidden; display: none;
+  }
+  .chatbot-popup.open { display: block; animation: slideUp 0.3s ease; }
+  @keyframes slideUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+  .chat-header { background: var(--teal); color: #fff; padding: 1rem 1.2rem; display: flex; justify-content: space-between; align-items: center; }
+  .chat-header h4 { font-size: 0.95rem; font-weight: 700; }
+  .chat-close { background: none; border: none; color: #fff; cursor: pointer; font-size: 1.1rem; }
+  .chat-body { padding: 1.2rem; }
+  .chat-msg { background: var(--teal-pale); border-radius: 10px; padding: 0.8rem 1rem; font-size: 0.85rem; color: var(--text); margin-bottom: 1rem; line-height: 1.5; }
+  .chat-options { display: flex; flex-direction: column; gap: 0.5rem; }
+  .chat-opt { background: #fff; border: 1.5px solid var(--teal); color: var(--teal); padding: 0.6rem 1rem; border-radius: 8px; font-size: 0.82rem; font-weight: 700; cursor: pointer; text-align: left; font-family: 'Nunito', sans-serif; transition: all 0.2s; }
+  .chat-opt:hover { background: var(--teal); color: #fff; }
+  .chat-footer { padding: 0 1.2rem 1.2rem; display: flex; gap: 0.5rem; }
+  .chat-footer input { flex: 1; border: 1px solid #dde; border-radius: 8px; padding: 0.6rem; font-size: 0.82rem; font-family: 'Nunito', sans-serif; outline: none; }
+  .chat-footer button { background: var(--teal); color: #fff; border: none; border-radius: 8px; padding: 0.6rem 0.9rem; cursor: pointer; }
+
+  footer { background: #0e1f38; color: rgba(255,255,255,0.5); padding: 2.5rem 3rem; text-align: center; }
+  footer .fl { font-family: 'Libre Baskerville', serif; font-size: 1.2rem; color: #fff; margin-bottom: 0.4rem; }
+  footer p { font-size: 0.8rem; }
+  footer .fa { display: flex; justify-content: center; gap: 2rem; margin: 0.8rem 0; }
+  footer .fa a { color: rgba(255,255,255,0.4); font-size: 0.8rem; text-decoration: none; transition: color 0.3s; }
+  footer .fa a:hover { color: var(--yellow); }
+
+  @media(max-width:900px) {
+    nav { padding: 0 1rem; }
+    .hero-inner, .news-grid, .contact-inner { grid-template-columns: 1fr; }
+    .services-grid { grid-template-columns: 1fr; }
+    .contact-cards { grid-template-columns: 1fr 1fr; }
+    .services-section, .news-section, .contact-section { padding: 3.5rem 1.5rem; }
+    .hero { padding: 2rem; }
+    .hero-inner { padding: 3rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo-nav">Dr. Urvi's <span>Skin Clinic</span></div>
+  <ul>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#news">Health Tips</a></li>
+    <li><a href="#contact">Find Us</a></li>
+    <li><a href="#contact" class="nav-btn">Book Now</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg-shapes"><div class="shape1"></div><div class="shape2"></div></div>
+  <div class="hero-inner">
+    <div>
+      <div class="hero-badge">✦ Bibwewadi · Pune · Expert Skin Care</div>
+      <h1>Your Journey to <span class="highlight">Glowing,<br>Healthy Skin</span> Begins Here</h1>
+      <p class="hero-desc">Dr. Urvi's Skin Clinic offers advanced dermatology with a warm, community-focused approach. We're here to give you hope, confidence, and the care you deserve.</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn-hero-main">Book Appointment</a>
+        <a href="#services" class="btn-hero-outline">Explore Treatments</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><div class="stat-num">5000+</div><div class="stat-label">Happy Patients</div></div>
+        <div class="stat"><div class="stat-num">15+</div><div class="stat-label">Skin Treatments</div></div>
+        <div class="stat"><div class="stat-num">8+</div><div class="stat-label">Years Experience</div></div>
+      </div>
+    </div>
+    <div class="search-card">
+      <h3>🔍 Find Your Treatment</h3>
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Search skin conditions...">
+        <button onclick="doSearch()">🔍</button>
+      </div>
+      <div class="quick-links">
+        <h4>Popular Searches</h4>
+        <div class="quick-tags">
+          <a href="#" class="quick-tag">Acne</a>
+          <a href="#" class="quick-tag">Pigmentation</a>
+          <a href="#" class="quick-tag">Hair Fall</a>
+          <a href="#" class="quick-tag">Anti-Ageing</a>
+          <a href="#" class="quick-tag">Eczema</a>
+          <a href="#" class="quick-tag">Laser Therapy</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="services-section" id="services">
+  <div class="services-inner">
+    <div class="section-head">
+      <div><div class="section-label-teal">What We Treat</div><h2 class="section-h2">Comprehensive Skin Solutions</h2></div>
+      <a href="#contact" class="view-all">View All Services →</a>
+    </div>
+    <div class="services-grid">
+      <div class="srv-card">
+        <div class="srv-top" data-icon="🌸"><h3>Acne & Breakout Care</h3><p>Advanced treatments for all acne types</p></div>
+        <div class="srv-bottom"><ul><li>Hormonal acne management</li><li>Chemical peels & extraction</li><li>Acne scar reduction</li><li>Preventive skin care plans</li></ul></div>
+      </div>
+      <div class="srv-card">
+        <div class="srv-top" data-icon="✨"><h3>Pigmentation & Glow</h3><p>Radiance restoration treatments</p></div>
+        <div class="srv-bottom"><ul><li>Melasma & dark spot treatment</li><li>Brightening facials</li><li>Sun damage repair</li><li>Skin tone correction</li></ul></div>
+      </div>
+      <div class="srv-card">
+        <div class="srv-top" data-icon="💫"><h3>Anti-Ageing & Rejuvenation</h3><p>Turn back the clock naturally</p></div>
+        <div class="srv-bottom"><ul><li>Dermal fillers & Botox</li><li>Skin tightening therapy</li><li>Fine lines treatment</li><li>Collagen boost treatments</li></ul></div>
+      </div>
+      <div class="srv-card">
+        <div class="srv-top" data-icon="💧"><h3>Hair & Scalp Treatments</h3><p>Expert solutions for hair concerns</p></div>
+        <div class="srv-bottom"><ul><li>PRP hair therapy</li><li>Alopecia management</li><li>Dandruff & scalp care</li><li>Hair growth protocols</li></ul></div>
+      </div>
+      <div class="srv-card">
+        <div class="srv-top" data-icon="⚡"><h3>Laser & Light Therapy</h3><p>Precision technology for lasting results</p></div>
+        <div class="srv-bottom"><ul><li>Laser hair removal</li><li>Fractional laser resurfacing</li><li>IPL photofacial</li><li>Tattoo removal</li></ul></div>
+      </div>
+      <div class="srv-card">
+        <div class="srv-top" data-icon="🌿"><h3>Skin Conditions</h3><p>Medical dermatology expertise</p></div>
+        <div class="srv-bottom"><ul><li>Eczema & psoriasis</li><li>Rosacea treatment</li><li>Fungal infections</li><li>Vitiligo management</li></ul></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="hope-banner">
+  <div class="hope-inner">
+    <h2>"Confidence begins with healthy, radiant skin"</h2>
+    <p>We combine cutting-edge dermatology with compassionate, community-focused care. Every patient deserves to feel beautiful in their own skin — and we're here to make that happen.</p>
+    <a href="#contact" class="hope-btn">Start Your Transformation →</a>
+  </div>
+</div>
+
+<section class="news-section" id="news">
+  <div class="news-inner">
+    <div class="section-label-teal">Latest From The Clinic</div>
+    <h2 class="section-h2">Skin Health Tips & Updates</h2>
+    <div class="news-grid">
+      <div class="news-main">
+        <div class="news-card"><div class="news-date">MAY<br>2025</div><div class="news-content"><h4>Summer Skin Care: Protecting Against UV Damage in Pune's Heat</h4><p>Essential tips to maintain healthy, protected skin during peak summer months. SPF, hydration, and after-sun care explained.</p></div></div>
+        <div class="news-card"><div class="news-date">APR<br>2025</div><div class="news-content"><h4>New PRP Hair Therapy Now Available at Our Clinic</h4><p>We're excited to introduce Platelet-Rich Plasma therapy for hair regrowth — a natural, effective solution for hair loss.</p></div></div>
+        <div class="news-card"><div class="news-date">MAR<br>2025</div><div class="news-content"><h4>Understanding Hormonal Acne: Why Your Skin Breaks Out Monthly</h4><p>Dr. Urvi explains the hormonal connection to acne and how targeted treatments can break the cycle effectively.</p></div></div>
+      </div>
+      <div class="info-sidebar">
+        <div class="info-box">
+          <h4>📅 Clinic Hours</h4>
+          <div class="info-item"><span>Monday – Friday</span><span>9 AM – 7 PM</span></div>
+          <div class="info-item"><span>Saturday</span><span>9 AM – 5 PM</span></div>
+          <div class="info-item"><span>Sunday</span><span>By Appt.</span></div>
+        </div>
+        <div class="info-box">
+          <h4>📍 Location</h4>
+          <p style="font-size:0.82rem; color:#5a7080; line-height:1.6;">Shop L-04 & L-05, Lower Ground Floor,<br>CRU-Raviraj Mall,<br>Bibwewadi-Kondhwa Road,<br>Pune – 411037</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact-section" id="contact">
+  <div class="contact-inner">
+    <div class="contact-left">
+      <div class="section-label-teal" style="color:var(--yellow)">Get In Touch</div>
+      <h2>Visit <em>Dr. Urvi's</em><br>Skin Clinic</h2>
+      <p>Whether you're battling stubborn acne, seeking anti-ageing solutions, or just want expert skin advice — we're here to help.</p>
+      <div class="contact-cards">
+        <div class="contact-card"><div class="cc-icon">📍</div><div class="cc-label">Address</div><div class="cc-val">Shop L-04&05, LG Floor, CRU-Raviraj Mall, Bibwewadi-Kondhwa Rd, Pune 411037</div></div>
+        <div class="contact-card"><div class="cc-icon">⏰</div><div class="cc-label">Hours</div><div class="cc-val">Mon–Fri: 9–7 PM<br>Sat: 9–5 PM</div></div>
+        <div class="contact-card"><div class="cc-icon">🌐</div><div class="cc-label">Languages</div><div class="cc-val">Marathi, Hindi, English</div></div>
+        <div class="contact-card"><div class="cc-icon">💳</div><div class="cc-label">Insurance</div><div class="cc-val">Most plans accepted. Inquire on visit.</div></div>
+      </div>
+    </div>
+    <div class="contact-form">
+      <h3>Book Your Appointment</h3>
+      <div class="cf-row"><label>Full Name</label><input type="text" placeholder="Your name"></div>
+      <div class="cf-row"><label>Phone Number</label><input type="tel" placeholder="+91 XXXXX XXXXX"></div>
+      <div class="cf-row"><label>Skin Concern</label><select><option>Acne & Breakouts</option><option>Pigmentation</option><option>Hair Loss</option><option>Anti-Ageing</option><option>Laser Treatment</option><option>General Skin Check</option><option>Other</option></select></div>
+      <div class="cf-row"><label>Message</label><textarea placeholder="Tell us about your concern..."></textarea></div>
+      <button class="cf-submit">Request Appointment →</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="fl">Dr. Urvi's Skin Clinic</div>
+  <p>Shop L-04 & L-05, CRU-Raviraj Mall, Bibwewadi-Kondhwa Road, Pune – 411037</p>
+  <div class="fa"><a href="#services">Services</a><a href="#news">Health Tips</a><a href="#contact">Contact</a></div>
+  <p style="font-size:0.72rem; opacity:0.3; margin-top:1rem;">© 2025 Dr. Urvi's Skin Clinic. All rights reserved.</p>
+</footer>
+
+<!-- CHATBOT -->
+<button class="chatbot-btn" onclick="toggleChat()" title="Chat with us">💬</button>
+<div class="chatbot-popup" id="chatbot">
+  <div class="chat-header"><h4>💬 Clinic Assistant</h4><button class="chat-close" onclick="toggleChat()">✕</button></div>
+  <div class="chat-body">
+    <div class="chat-msg">Hi there! 👋 I'm your virtual assistant at Dr. Urvi's Skin Clinic. How can I help you today?</div>
+    <div class="chat-options">
+      <button class="chat-opt" onclick="chatReply('book')">📅 Book an Appointment</button>
+      <button class="chat-opt" onclick="chatReply('hours')">⏰ Clinic Hours & Location</button>
+      <button class="chat-opt" onclick="chatReply('services')">🌸 Our Treatments</button>
+      <button class="chat-opt" onclick="chatReply('insurance')">💳 Insurance & Pricing</button>
+    </div>
+  </div>
+  <div class="chat-footer"><input type="text" placeholder="Type your message..."><button>➤</button></div>
+</div>
+
+<script>
+function toggleChat() {
+  document.getElementById('chatbot').classList.toggle('open');
+}
+function chatReply(type) {
+  const msgs = {
+    book: 'To book an appointment, please call us or fill out the form on this page. We typically respond within 2 hours!',
+    hours: 'We are open Mon–Fri: 9 AM–7 PM, Saturday: 9 AM–5 PM. Located at CRU-Raviraj Mall, Bibwewadi-Kondhwa Rd, Pune.',
+    services: 'We offer Acne Treatment, Pigmentation Therapy, Anti-Ageing, PRP Hair Treatment, Laser Therapy, and more!',
+    insurance: 'We accept most insurance plans. Please bring your insurance card on your visit for verification.'
+  };
+  const body = document.querySelector('.chat-body');
+  const opts = body.querySelector('.chat-options');
+  const msgDiv = document.createElement('div');
+  msgDiv.className = 'chat-msg';
+  msgDiv.style.background = '#e8f5e9';
+  msgDiv.textContent = msgs[type];
+  opts.parentNode.insertBefore(msgDiv, opts);
+  opts.style.display = 'none';
+}
+function doSearch() {
+  const q = document.getElementById('searchInput').value;
+  if(q) alert('Searching for: ' + q + '\n\nPlease call us or book an appointment for expert advice on ' + q + '.');
+}
+</script>
+</body>
+</html>
