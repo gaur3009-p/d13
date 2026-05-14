@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Dr. Urvi's Skin Clinic – Pune</title>
+<title>Dr. Rita Shah's Skin Clinic – Pune</title>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700;800&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -71,6 +71,15 @@
   .quick-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
   .quick-tag { background: var(--teal-pale); color: var(--teal); font-size: 0.78rem; font-weight: 700; padding: 0.3rem 0.8rem; border-radius: 12px; cursor: pointer; transition: all 0.2s; text-decoration: none; }
   .quick-tag:hover { background: var(--teal); color: #fff; }
+
+  /* DOCTOR PROFILE STRIP */
+  .doctor-strip { background: var(--teal-pale); border-top: 3px solid var(--teal); border-bottom: 3px solid var(--teal); padding: 1.5rem 3rem; }
+  .doctor-strip-inner { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; gap: 2rem; flex-wrap: wrap; }
+  .doc-avatar { width: 70px; height: 70px; border-radius: 50%; background: linear-gradient(135deg, var(--teal), var(--teal-light)); display: flex; align-items: center; justify-content: center; font-size: 2rem; flex-shrink: 0; border: 3px solid var(--teal); }
+  .doc-info h3 { font-family: 'Libre Baskerville', serif; font-size: 1.3rem; color: var(--navy); }
+  .doc-info p { font-size: 0.85rem; color: var(--mid); margin-top: 0.2rem; }
+  .doc-tags { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-top: 0.5rem; }
+  .doc-tag { background: var(--teal); color: #fff; font-size: 0.72rem; font-weight: 700; padding: 0.25rem 0.75rem; border-radius: 12px; letter-spacing: 0.04em; }
 
   /* SERVICES CAROUSEL */
   .services-section { padding: 5rem 3rem; background: #fff; }
@@ -184,13 +193,14 @@
     .services-section, .news-section, .contact-section { padding: 3.5rem 1.5rem; }
     .hero { padding: 2rem; }
     .hero-inner { padding: 3rem 1.5rem; }
+    .doctor-strip { padding: 1.5rem; }
   }
 </style>
 </head>
 <body>
 
 <nav>
-  <div class="logo-nav">Dr. Urvi's <span>Skin Clinic</span></div>
+  <div class="logo-nav">Dr. Rita Shah's <span>Skin Clinic</span></div>
   <ul>
     <li><a href="#services">Services</a></li>
     <li><a href="#news">Health Tips</a></li>
@@ -203,9 +213,9 @@
   <div class="hero-bg-shapes"><div class="shape1"></div><div class="shape2"></div></div>
   <div class="hero-inner">
     <div>
-      <div class="hero-badge">✦ Bibwewadi · Pune · Expert Skin Care</div>
+      <div class="hero-badge">✦ Private Clinic · Pune · Expert Skin Care</div>
       <h1>Your Journey to <span class="highlight">Glowing,<br>Healthy Skin</span> Begins Here</h1>
-      <p class="hero-desc">Dr. Urvi's Skin Clinic offers advanced dermatology with a warm, community-focused approach. We're here to give you hope, confidence, and the care you deserve.</p>
+      <p class="hero-desc">Dr. Rita Shah's Skin Clinic offers advanced dermatology with a warm, community-focused approach. We're here to give you hope, confidence, and the care you deserve.</p>
       <div class="hero-actions">
         <a href="#contact" class="btn-hero-main">Book Appointment</a>
         <a href="#services" class="btn-hero-outline">Explore Treatments</a>
@@ -213,7 +223,7 @@
       <div class="hero-stats">
         <div class="stat"><div class="stat-num">5000+</div><div class="stat-label">Happy Patients</div></div>
         <div class="stat"><div class="stat-num">15+</div><div class="stat-label">Skin Treatments</div></div>
-        <div class="stat"><div class="stat-num">8+</div><div class="stat-label">Years Experience</div></div>
+        <div class="stat"><div class="stat-num">15+</div><div class="stat-label">Years Experience</div></div>
       </div>
     </div>
     <div class="search-card">
@@ -236,6 +246,23 @@
     </div>
   </div>
 </section>
+
+<!-- DOCTOR PROFILE STRIP -->
+<div class="doctor-strip">
+  <div class="doctor-strip-inner">
+    <div class="doc-avatar">👩‍⚕️</div>
+    <div class="doc-info">
+      <h3>Dr. Rita Shah</h3>
+      <p>MBBS, MD – Dermatology &nbsp;|&nbsp; 15+ Years of Expert Dermatological Care</p>
+      <div class="doc-tags">
+        <span class="doc-tag">Dermatologist</span>
+        <span class="doc-tag">Private Clinic</span>
+        <span class="doc-tag">Pune</span>
+        <span class="doc-tag">MD – Dermatology</span>
+      </div>
+    </div>
+  </div>
+</div>
 
 <section class="services-section" id="services">
   <div class="services-inner">
@@ -288,7 +315,7 @@
       <div class="news-main">
         <div class="news-card"><div class="news-date">MAY<br>2025</div><div class="news-content"><h4>Summer Skin Care: Protecting Against UV Damage in Pune's Heat</h4><p>Essential tips to maintain healthy, protected skin during peak summer months. SPF, hydration, and after-sun care explained.</p></div></div>
         <div class="news-card"><div class="news-date">APR<br>2025</div><div class="news-content"><h4>New PRP Hair Therapy Now Available at Our Clinic</h4><p>We're excited to introduce Platelet-Rich Plasma therapy for hair regrowth — a natural, effective solution for hair loss.</p></div></div>
-        <div class="news-card"><div class="news-date">MAR<br>2025</div><div class="news-content"><h4>Understanding Hormonal Acne: Why Your Skin Breaks Out Monthly</h4><p>Dr. Urvi explains the hormonal connection to acne and how targeted treatments can break the cycle effectively.</p></div></div>
+        <div class="news-card"><div class="news-date">MAR<br>2025</div><div class="news-content"><h4>Understanding Hormonal Acne: Why Your Skin Breaks Out Monthly</h4><p>Dr. Rita Shah explains the hormonal connection to acne and how targeted treatments can break the cycle effectively.</p></div></div>
       </div>
       <div class="info-sidebar">
         <div class="info-box">
@@ -310,12 +337,12 @@
   <div class="contact-inner">
     <div class="contact-left">
       <div class="section-label-teal" style="color:var(--yellow)">Get In Touch</div>
-      <h2>Visit <em>Dr. Urvi's</em><br>Skin Clinic</h2>
+      <h2>Visit <em>Dr. Rita Shah's</em><br>Skin Clinic</h2>
       <p>Whether you're battling stubborn acne, seeking anti-ageing solutions, or just want expert skin advice — we're here to help.</p>
       <div class="contact-cards">
         <div class="contact-card"><div class="cc-icon">📍</div><div class="cc-label">Address</div><div class="cc-val">Shop L-04&05, LG Floor, CRU-Raviraj Mall, Bibwewadi-Kondhwa Rd, Pune 411037</div></div>
         <div class="contact-card"><div class="cc-icon">⏰</div><div class="cc-label">Hours</div><div class="cc-val">Mon–Fri: 9–7 PM<br>Sat: 9–5 PM</div></div>
-        <div class="contact-card"><div class="cc-icon">🌐</div><div class="cc-label">Languages</div><div class="cc-val">Marathi, Hindi, English</div></div>
+        <div class="contact-card"><div class="cc-icon">🩺</div><div class="cc-label">Speciality</div><div class="cc-val">Dermatologist<br>MBBS, MD – Dermatology</div></div>
         <div class="contact-card"><div class="cc-icon">💳</div><div class="cc-label">Insurance</div><div class="cc-val">Most plans accepted. Inquire on visit.</div></div>
       </div>
     </div>
@@ -331,10 +358,10 @@
 </section>
 
 <footer>
-  <div class="fl">Dr. Urvi's Skin Clinic</div>
+  <div class="fl">Dr. Rita Shah's Skin Clinic</div>
   <p>Shop L-04 & L-05, CRU-Raviraj Mall, Bibwewadi-Kondhwa Road, Pune – 411037</p>
   <div class="fa"><a href="#services">Services</a><a href="#news">Health Tips</a><a href="#contact">Contact</a></div>
-  <p style="font-size:0.72rem; opacity:0.3; margin-top:1rem;">© 2025 Dr. Urvi's Skin Clinic. All rights reserved.</p>
+  <p style="font-size:0.72rem; opacity:0.3; margin-top:1rem;">© 2025 Dr. Rita Shah's Skin Clinic. All rights reserved.</p>
 </footer>
 
 <!-- CHATBOT -->
@@ -342,7 +369,7 @@
 <div class="chatbot-popup" id="chatbot">
   <div class="chat-header"><h4>💬 Clinic Assistant</h4><button class="chat-close" onclick="toggleChat()">✕</button></div>
   <div class="chat-body">
-    <div class="chat-msg">Hi there! 👋 I'm your virtual assistant at Dr. Urvi's Skin Clinic. How can I help you today?</div>
+    <div class="chat-msg">Hi there! 👋 I'm your virtual assistant at Dr. Rita Shah's Skin Clinic. How can I help you today?</div>
     <div class="chat-options">
       <button class="chat-opt" onclick="chatReply('book')">📅 Book an Appointment</button>
       <button class="chat-opt" onclick="chatReply('hours')">⏰ Clinic Hours & Location</button>
@@ -359,7 +386,7 @@ function toggleChat() {
 }
 function chatReply(type) {
   const msgs = {
-    book: 'To book an appointment, please call us or fill out the form on this page. We typically respond within 2 hours!',
+    book: 'To book an appointment with Dr. Rita Shah, please call us or fill out the form on this page. We typically respond within 2 hours!',
     hours: 'We are open Mon–Fri: 9 AM–7 PM, Saturday: 9 AM–5 PM. Located at CRU-Raviraj Mall, Bibwewadi-Kondhwa Rd, Pune.',
     services: 'We offer Acne Treatment, Pigmentation Therapy, Anti-Ageing, PRP Hair Treatment, Laser Therapy, and more!',
     insurance: 'We accept most insurance plans. Please bring your insurance card on your visit for verification.'
